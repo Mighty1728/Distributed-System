@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Professional Hub - MediSync Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>👩‍⚕️ Medical Professional Hub</h1>
+            <nav class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/admin" class="nav-link">Command Center</a>
+                <a href="/doctor" class="nav-link active">Medical Hub</a>
+                <a href="/patient" class="nav-link">Health Dashboard</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Login Form -->
+            <div id="loginForm" class="login-form">
+                <div class="form-container">
+                    <h2>Medical Professional Access</h2>
+                    <form onsubmit="loginDoctor(event)">
+                        <div class="form-group">
+                            <label for="doctorId">Select Your Profile:</label>
+                            <select id="doctorId" required>
+                                <option value="">Choose Medical Professional</option>
+                                <option value="1">Dr. Sarah Johnson (Cardiovascular Specialist)</option>
+                                <option value="2">Dr. Michael Chen (Neurological Medicine)</option>
+                                <option value="3">Dr. Emily Rodriguez (Pediatric Care)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Access Code:</label>
+                            <input type="password" id="password" placeholder="Enter your access code" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Access Medical Hub</button>
+                    </form>
+                    <div class="login-hint">
+                        <p><strong>Demo Access Codes:</strong></p>
+                        <p>Dr. Johnson: doctor1</p>
+                        <p>Dr. Chen: doctor2</p>
+                        <p>Dr. Rodriguez: doctor3</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Dashboard -->
+            <div id="doctorDashboard" class="doctor-dashboard" style="display: none;">
+                <div class="dashboard-header">
+                    <h2>Welcome, <span id="doctorName">Dr. Name</span></h2>
+                    <div class="doctor-info">
+                        <span class="specialization" id="doctorSpecialization">Medical Specialty</span>
+                        <button class="btn btn-small" onclick="logout()">Sign Out</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Patient List -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>👥 Patient Portfolio</h3>
+                            <span class="patient-count" id="patientCount">0 patients under care</span>
+                        </div>
+                        <div class="card-content">
+                            <div id="patientList" class="patient-list">
+                                <!-- Patient list will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient Details -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>📋 Comprehensive Patient Profile</h3>
+                            <span class="patient-id" id="selectedPatientId">Choose a patient</span>
+                        </div>
+                        <div class="card-content">
+                            <div id="patientDetails" class="patient-details">
+                                <p class="no-selection">Select a patient from your portfolio to view their complete medical profile</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Update Form -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>✏️ Medical Record Management</h3>
+                        </div>
+                        <div class="card-content">
+                            <form id="updateForm" onsubmit="updatePatient(event)">
+                                <div class="form-group">
+                                    <label for="updateDisease">Medical Condition:</label>
+                                    <input type="text" id="updateDisease" placeholder="Enter primary diagnosis or condition">
+                                </div>
+                                <div class="form-group">
+                                    <label for="updateMedicines">Prescribed Medications:</label>
+                                    <input type="text" id="updateMedicines" placeholder="Enter current medications">
+                                </div>
+                                <div class="form-group">
+                                    <label for="updateNotes">Clinical Notes:</label>
+                                    <textarea id="updateNotes" placeholder="Enter detailed clinical observations"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="updateBloodPressure">Blood Pressure (mmHg):</label>
+                                        <input type="text" id="updateBloodPressure" placeholder="e.g., 120/80">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="updateHeartRate">Heart Rate (BPM):</label>
+                                        <input type="number" id="updateHeartRate" placeholder="e.g., 72">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="updateTemperature">Body Temperature (°F):</label>
+                                        <input type="number" id="updateTemperature" step="0.1" placeholder="e.g., 98.6">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="updateWeight">Weight (kg):</label>
+                                        <input type="number" id="updateWeight" step="0.1" placeholder="e.g., 70">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" disabled id="updateButton">Update Medical Record</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- System Status -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>🔧 Platform Status</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="status-item">
+                                <span class="status-label">Network Status:</span>
+                                <span class="status-value" id="nodeStatus">🟢 Operational</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Data Integrity:</span>
+                                <span class="status-value" id="dataConsistency">✅ Synchronized</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Last Sync:</span>
+                                <span class="status-value" id="lastUpdate">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Notifications -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>🔔 Live Alerts</h3>
+                            <button class="btn btn-small" onclick="clearNotifications()">Clear All</button>
+                        </div>
+                        <div class="card-content">
+                            <div id="notifications" class="notifications">
+                                <!-- Notifications will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="socket.io/socket.io.js"></script>
+    <script src="js/doctor.js"></script>
+</body>
+</html>
